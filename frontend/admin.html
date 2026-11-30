@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <script src="frontend-config.js"></script>
 
   <style>
     /* ===== MODERN DESIGN SYSTEM (MATCHING INDEX.HTML) ===== */
@@ -417,6 +418,11 @@
         box-shadow 0.22s ease,
         transform 0.18s ease;
     }
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none !important;
+    }
     .section-head-row button,
     .inline-schedule-row button {
       margin: 0;
@@ -455,17 +461,20 @@
 
     /* ===== DASHBOARD STATS & CALLOUTS ===== */
     #stats {
-      padding: 16px 18px;
+      padding: 12px 14px;
       border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, #f2fbf5 0%, #e6f4ea 100%);
-      border: 1px solid #cfe0d4;
-      border-left: 5px solid var(--forest);
+      background: #fff;
+      border: 1px solid #dce8df;
       color: var(--forest-deep);
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.75;
-      letter-spacing: 0.005em;
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-x: auto;
     }
+    #stats .stats-table { width: 100%; border-collapse: collapse; min-width: 420px; }
+    #stats .stats-table th, #stats .stats-table td { padding: 10px 12px; border-bottom: 1px solid #e7eee9; text-align: left; }
+    #stats .stats-table th { color: #52665c; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+    #stats .stats-table td:last-child { text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; }
+    #stats .stats-table tr:last-child td { border-bottom: 0; }
 
     p {
       color: #4f6359;
@@ -524,10 +533,101 @@
       background: #3aa76d;
     }
 
+    /* Inline Working Loader Box inside Manual Collection */
+    .inline-loader-card {
+      margin: 14px 0;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0e2e24 0%, #1a4d3e 100%);
+      color: #f5faf5;
+      border: 1px solid #2e7d5e;
+      box-shadow: 0 8px 24px rgba(14, 46, 36, 0.18);
+    }
+    .inline-loader-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .inline-loader-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .inline-spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(200, 236, 110, 0.25);
+      border-top-color: var(--lime);
+      border-radius: 50%;
+      display: inline-block;
+      animation: adminSpin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes adminSpin {
+      to { transform: rotate(360deg); }
+    }
+    .inline-timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--forest-deep);
+      background: var(--lime);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .inline-progress-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .inline-progress-fill {
+      width: 6%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--lime), #6ee7b7);
+      transition: width 0.3s ease;
+    }
+    .inline-loader-sub {
+      font-size: 12px;
+      color: #d4ede0;
+    }
+
+    /* Delete Loading Indicator */
+    .delete-loader-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #fdf2f0;
+      border: 1.5px solid #e6b8b0;
+      color: #7d3129;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .delete-spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(184, 74, 62, 0.25);
+      border-top-color: var(--red);
+      border-radius: 50%;
+      display: inline-block;
+      animation: adminSpin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
     #maintenanceMessage,
     #nextRun,
     #registerRefresh,
-    #loginMessage {
+    #loginMessage,
+    #deleteMessage {
       font-size: 12.5px;
       font-weight: 600;
       margin-top: 10px;
@@ -536,7 +636,8 @@
     #maintenanceMessage:empty,
     #nextRun:empty,
     #registerRefresh:empty,
-    #loginMessage:empty {
+    #loginMessage:empty,
+    #deleteMessage:empty {
       display: none;
     }
     .ok {
@@ -639,7 +740,7 @@
         <div class="brand-mark" aria-hidden="true">SJ</div>
         <div class="brand-text">
           <div class="brand-name">Sponsorship<span>Jobs</span>UK</div>
-          <div class="brand-note">Backend Operations · Job Collection &amp; Register Sync</div>
+          <div class="brand-note">Backend Operations · Job Collection & Register Sync</div>
         </div>
       </a>
       <nav class="nav-links" aria-label="Admin navigation">
@@ -668,7 +769,7 @@
         <input id="username" autocomplete="username" placeholder="Enter admin username" required>
         <label for="password">Password</label>
         <input id="password" type="password" autocomplete="current-password" placeholder="••••••••••••" required>
-        <button style="width: 100%; margin-top: 18px;">Sign in</button>
+        <button type="submit" id="loginButton" style="width: 100%; margin-top: 18px;">Sign in</button>
         <p id="loginMessage" role="alert"></p>
       </form>
     </section>
@@ -687,10 +788,11 @@
         <!-- Manual Collection & Live Logs -->
         <section class="span-full">
           <div class="section-head-row">
-            <h2>Manual Job Collection</h2>
+            <h2>Manual Job Collection (Direct to Google Sheet)</h2>
             <div class="button-bar">
-              <button id="collect">Job Add</button>
-              <button id="logout" class="danger">Sign out</button>
+              <button type="button" id="collect">Job Add</button>
+              <button type="button" id="stopCollect" class="danger hidden">Stop</button>
+              <button type="button" id="logout" class="danger">Sign out</button>
             </div>
           </div>
 
@@ -714,12 +816,33 @@
               </select>
             </div>
             <div>
-              <label for="maximum">Maximum jobs to collect</label>
-              <input id="maximum" type="number" min="1" max="500" value="50">
+              <label for="verifiedTarget">Verified sponsorship jobs target (1–2000)</label>
+              <input id="verifiedTarget" type="number" min="1" max="2000" value="100">
+            </div>
+            <div>
+              <label for="maximum">Maximum raw jobs per search round (1–2000)</label>
+              <input id="maximum" type="number" min="1" max="2000" value="1000">
             </div>
           </div>
 
-          <p><small>Only jobs matching the selected category and posting-date window are eligible to be saved to Google Sheets and shown on the website. “Licensed sponsors offering sponsorship” requires both a sponsor-register match and explicit sponsorship wording in the advert.</small></p>
+          <p><small>Searches Indeed, LinkedIn, Glassdoor, Google Jobs, and Totaljobs across your configured UK locations. The raw-job limit applies to each search round; collection continues until the new verified-job target is reached or all configured search terms have been tried.</small></p>
+
+          <!-- Real-Time Working Loader inside Manual Collection -->
+          <div id="inlineLoader" class="inline-loader-card hidden" role="status" aria-live="polite">
+            <div class="inline-loader-top">
+              <div class="inline-loader-title">
+                <span id="inlineSpinner" class="inline-spinner"></span>
+                <span id="inlineLoaderPhase">Fetching jobs & syncing to Google Sheet…</span>
+              </div>
+              <span id="inlineLoaderTimer" class="inline-timer">0.0s</span>
+            </div>
+            <div class="inline-progress-track">
+              <div id="inlineLoaderBar" class="inline-progress-fill"></div>
+            </div>
+            <div id="inlineLoaderSub" class="inline-loader-sub">
+              Sources: Indeed, LinkedIn, Glassdoor, Google Jobs, Totaljobs
+            </div>
+          </div>
 
           <div class="status-row">
             <span class="status-label">Collection Runner Status</span>
@@ -735,14 +858,14 @@
           <div class="inline-schedule-row">
             <select id="schedule">
               <option value="">Off</option>
-              <option>1</option>
-              <option>3</option>
-              <option>6</option>
-              <option>12</option>
-              <option>24</option>
+              <option value="1">1</option>
+              <option value="3">3</option>
+              <option value="6">6</option>
+              <option value="12">12</option>
+              <option value="24">24</option>
             </select>
             <span class="unit-tag">hours</span>
-            <button id="saveSchedule">Save schedule</button>
+            <button type="button" id="saveSchedule">Save schedule</button>
           </div>
           <p id="nextRun"></p>
           <small>For cloud hosting, use the host’s persistent worker/cron facility as well; this in-process scheduler runs while the backend process is alive.</small>
@@ -753,7 +876,7 @@
           <h2>Licensed sponsor register</h2>
           <p style="margin-top: 0; margin-bottom: 6px;">Synchronize the local employer matcher with the latest official UK Government Register of Licensed Sponsors.</p>
           <div>
-            <button id="refreshSponsors">Refresh Licensed Sponsor Register</button>
+            <button type="button" id="refreshSponsors">Refresh Licensed Sponsor Register</button>
           </div>
           <p id="registerRefresh"></p>
         </section>
@@ -761,13 +884,32 @@
         <!-- Job Deletion -->
         <section class="span-full danger-zone">
           <h2>Job deletion</h2>
-          <p style="margin-top: 0;">Delete one job by its exact sheet ID, or delete all job records while preserving the Jobs header row.</p>
+          <p style="margin-top: 0;">Delete old jobs older than a specific number of days, remove one job by its exact sheet ID, or delete all job records while preserving the Jobs header row.</p>
+
+          <div class="form-grid-3" style="margin-bottom: 12px;">
+            <div>
+              <label for="oldDays">Delete jobs older than (days)</label>
+              <input id="oldDays" type="number" min="1" max="3650" value="30">
+            </div>
+            <div style="grid-column: span 2; display: flex; align-items: flex-end;">
+              <button type="button" id="deleteOld" class="danger" style="margin-top: 0;">Delete old jobs</button>
+            </div>
+          </div>
+
           <label for="deleteId">Job ID</label>
           <input id="deleteId" placeholder="Paste exact sheet Job ID to remove">
           <div>
-            <button id="deleteOne" class="danger">Delete selected job</button>
-            <button id="deleteAll" class="danger">Delete all jobs</button>
+            <button type="button" id="deleteOne" class="danger">Delete selected job</button>
+            <button type="button" id="deleteAll" class="danger">Delete all jobs</button>
           </div>
+
+          <!-- Delete Loading Indicator -->
+          <div id="deleteLoader" class="delete-loader-box hidden" role="status" aria-live="polite">
+            <span class="delete-spinner"></span>
+            <span id="deleteLoaderText">Deleting records from Google Sheet… Please wait.</span>
+          </div>
+
+          <p id="deleteMessage" role="status"></p>
         </section>
 
       </div>
@@ -783,25 +925,558 @@
     </div>
   </footer>
 
-  <script src="frontend-config.js"></script>
-  <script>
-    "use strict";
-    const base = String(window.JOBAPI_BACKEND_URL || "").replace(/\/$/, "");
-    const api = path => `${base}${path}`;
-    const $ = id => document.getElementById(id);
-    let poll, csrfToken = "";
-    async function call(path, options={}) { if (!base) throw new Error("The backend URL is not configured for this deployment."); const headers = new Headers(options.headers || {}); if (csrfToken && options.method && options.method !== "GET") headers.set("X-CSRF-Token", csrfToken); const response = await fetch(api(path), {credentials:"include", ...options, headers, signal: AbortSignal.timeout(20000)}); const data = await response.json().catch(() => ({})); if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`); return data; }
-    function showAdmin() { $("loginPanel").classList.add("hidden"); $("adminPanel").classList.remove("hidden"); refresh(); loadStats(); }
-    async function refresh() { try { const data = await call("/api/admin/status"); const run=data.collection; $("runStatus").textContent=`${run.phase} · ${run.running ? "running" : "stopped"}`; $("logs").textContent=(run.logs||[]).join("\n") || "No run yet."; $("nextRun").textContent=data.schedule.nextRun ? `Next run: ${new Date(data.schedule.nextRun*1000).toLocaleString()}` : "Automatic collection is off."; if (data.schedule.hours) $("schedule").value=String(data.schedule.hours); if (run.running) poll=setTimeout(refresh,1500); } catch (error) { $("runStatus").textContent=error.message; } }
-    $("loginForm").addEventListener("submit", async event => { event.preventDefault(); try { const data = await call("/api/admin/login", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:$("username").value,password:$("password").value})}); csrfToken = data.csrfToken || ""; showAdmin(); } catch(error) { $("loginMessage").textContent=error.message; $("loginMessage").className="error"; } });
-    $("collect").addEventListener("click", async () => { try { await call("/api/admin/collect", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({maxJobs:$("maximum").value, days:$("dateRange").value, category:$("category").value})}); $("runStatus").textContent="started"; refresh(); } catch(error) { $("runStatus").textContent=error.message; } });
-    $("saveSchedule").addEventListener("click", async () => { try { await call("/api/admin/schedule", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({hours:$("schedule").value || null})}); refresh(); } catch(error) { $("nextRun").textContent=error.message; } });
-    async function loadStats() { try { const data = await call("/api/admin/stats"); const s = data.stats || {}; $("stats").textContent = "Stored jobs: " + (s.storedJobs ?? 0) + " · Last 28 days: " + (s.recentJobs ?? 0) + " · Licensed employers: " + (s.licensedSponsorJobs ?? 0) + " · Advert evidence: " + (s.advertEvidenceJobs ?? 0) + " · Both requirements: " + (s.verifiedJobs ?? 0) + " · Unavailable: " + (s.unavailableJobs ?? 0) + " · Licensed companies: " + (s.licensedSponsors ?? 0); } catch (error) { $("stats").textContent = error.message; } }
-    $("refreshSponsors").addEventListener("click", async () => { try { $("registerRefresh").textContent="Refreshing…"; const data=await call("/api/admin/refresh-sponsors",{method:"POST"}); $("registerRefresh").textContent="Updated " + (data.count ?? 0) + " companies."; loadStats(); } catch(error) { $("registerRefresh").textContent=error.message; } });
-    $("deleteOne").addEventListener("click", async () => { const id=$("deleteId").value.trim(); if (!id || !confirm("Delete this exact job?")) return; try { const data=await call("/api/admin/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"one",id})}); $("maintenanceMessage").textContent="Removed " + (data.removed ?? 0) + " job."; loadStats(); } catch(error) { $("maintenanceMessage").textContent=error.message; } });
-    $("deleteAll").addEventListener("click", async () => { if (!confirm("Delete every job record from the Jobs sheet? Sources, Sponsors and RunLog will be preserved.")) return; try { const data=await call("/api/admin/delete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:"all",confirm:true})}); $("maintenanceMessage").textContent="Removed " + (data.removed ?? 0) + " jobs."; loadStats(); } catch(error) { $("maintenanceMessage").textContent=error.message; } });
-    $("logout").addEventListener("click", async () => { await call("/api/admin/logout", {method:"POST"}); location.reload(); });
-    call("/api/admin/status").then(data => { csrfToken = data.csrfToken || ""; showAdmin(); }).catch(() => {});
-  </script>
+<script>
+(function () {
+  // Resolve local API base URL seamlessly whether opened from port 5001 or Live Server
+  const configuredBase =
+    (window.FRONTEND_CONFIG && window.FRONTEND_CONFIG.API_BASE_URL) ||
+    window.API_BASE_URL ||
+    "";
+  const API_BASE =
+    window.location.port === "5001"
+      ? ""
+      : configuredBase || `${window.location.protocol}//${window.location.hostname || "127.0.0.1"}:5001`;
+
+  let csrfToken = sessionStorage.getItem("admin_csrf_token") || "";
+  let statusInterval = null;
+  let timerInterval = null;
+  let runStartMs = null;
+
+  // DOM Elements
+  const loginPanel = document.getElementById("loginPanel");
+  const adminPanel = document.getElementById("adminPanel");
+  const loginForm = document.getElementById("loginForm");
+  const loginButton = document.getElementById("loginButton");
+  const loginMessage = document.getElementById("loginMessage");
+  const usernameInput = document.getElementById("username");
+  const passwordInput = document.getElementById("password");
+
+  const statsEl = document.getElementById("stats");
+  const maintenanceMessage = document.getElementById("maintenanceMessage");
+  const collectBtn = document.getElementById("collect");
+  const stopCollectBtn = document.getElementById("stopCollect");
+  const logoutBtn = document.getElementById("logout");
+  const categorySelect = document.getElementById("category");
+  const dateRangeSelect = document.getElementById("dateRange");
+  const maximumInput = document.getElementById("maximum");
+  const verifiedTargetInput = document.getElementById("verifiedTarget");
+  const runStatusEl = document.getElementById("runStatus");
+  const logsEl = document.getElementById("logs");
+
+  const inlineLoader = document.getElementById("inlineLoader");
+  const inlineSpinner = document.getElementById("inlineSpinner");
+  const inlineLoaderPhase = document.getElementById("inlineLoaderPhase");
+  const inlineLoaderTimer = document.getElementById("inlineLoaderTimer");
+  const inlineLoaderBar = document.getElementById("inlineLoaderBar");
+  const inlineLoaderSub = document.getElementById("inlineLoaderSub");
+
+  const scheduleSelect = document.getElementById("schedule");
+  const saveScheduleBtn = document.getElementById("saveSchedule");
+  const nextRunEl = document.getElementById("nextRun");
+  const refreshSponsorsBtn = document.getElementById("refreshSponsors");
+  const registerRefreshEl = document.getElementById("registerRefresh");
+
+  const oldDaysInput = document.getElementById("oldDays");
+  const deleteOldBtn = document.getElementById("deleteOld");
+  const deleteIdInput = document.getElementById("deleteId");
+  const deleteOneBtn = document.getElementById("deleteOne");
+  const deleteAllBtn = document.getElementById("deleteAll");
+  const deleteLoader = document.getElementById("deleteLoader");
+  const deleteLoaderText = document.getElementById("deleteLoaderText");
+  const deleteMessageEl = document.getElementById("deleteMessage");
+
+  function setFeedback(el, message, isError = false) {
+    if (!el) return;
+    el.textContent = message || "";
+    el.className = message ? (isError ? "error" : "ok") : "";
+  }
+
+  function setDeleteLoading(isLoading, text = "Deleting records from Google Sheet…") {
+    deleteOldBtn.disabled = isLoading;
+    deleteOneBtn.disabled = isLoading;
+    deleteAllBtn.disabled = isLoading;
+    if (isLoading) {
+      setFeedback(deleteMessageEl, "");
+      deleteLoaderText.textContent = text;
+      deleteLoader.classList.remove("hidden");
+    } else {
+      deleteLoader.classList.add("hidden");
+    }
+  }
+
+  async function apiRequest(path, options = {}) {
+    const headers = new Headers(options.headers || {});
+    if (options.body && !headers.has("Content-Type")) {
+      headers.set("Content-Type", "application/json");
+    }
+    headers.set("Accept", "application/json");
+    if (csrfToken) {
+      headers.set("X-CSRF-Token", csrfToken);
+    }
+
+    const response = await fetch(`${API_BASE}${path}`, {
+      ...options,
+      headers,
+      credentials: "include",
+    });
+
+    let data = {};
+    try {
+      data = await response.json();
+    } catch (_) {
+      data = {};
+    }
+
+    if (data && data.csrfToken) {
+      csrfToken = data.csrfToken;
+      sessionStorage.setItem("admin_csrf_token", csrfToken);
+    }
+
+    return { response, data };
+  }
+
+  function showAuthenticatedView(authenticated) {
+    if (authenticated) {
+      loginPanel.classList.add("hidden");
+      adminPanel.classList.remove("hidden");
+      startPolling();
+    } else {
+      adminPanel.classList.add("hidden");
+      loginPanel.classList.remove("hidden");
+      stopPolling();
+    }
+  }
+
+  function startLocalTimer(initialElapsedSeconds = 0) {
+    runStartMs = performance.now() - Number(initialElapsedSeconds || 0) * 1000;
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      if (runStartMs !== null) {
+        const sec = ((performance.now() - runStartMs) / 1000).toFixed(1);
+        inlineLoaderTimer.textContent = `${sec}s`;
+      }
+    }, 100);
+  }
+
+  function stopLocalTimer(finalSeconds) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    runStartMs = null;
+    if (finalSeconds !== undefined) {
+      inlineLoaderTimer.textContent = `${Number(finalSeconds).toFixed(1)}s`;
+    }
+  }
+
+  function renderCollectionState(col) {
+    if (!col) return;
+    const isRunning = Boolean(col.running);
+    const phase = col.phase || (isRunning ? "collecting" : "idle");
+    const elapsed = Number(col.elapsedSeconds || 0);
+
+    collectBtn.disabled = isRunning;
+    collectBtn.textContent = isRunning ? "Collecting Jobs…" : "Job Add";
+
+    if (isRunning) {
+      stopCollectBtn.classList.remove("hidden");
+    } else {
+      stopCollectBtn.classList.add("hidden");
+    }
+
+    const phaseLabel =
+      phase === "collecting"
+        ? `Collecting cumulative raw ${col.collectedJobs || 0} · cap ${col.targetMaxJobs || maximumInput.value || 2000}/round · verified ${col.verifiedJobs || 0}/${col.targetVerifiedJobs || verifiedTargetInput.value || 100}`
+        : phase === "importing"
+        ? "Adding to Google Sheet…"
+        : phase === "complete"
+        ? `Complete (${elapsed.toFixed(1)}s)`
+        : phase === "stopped"
+        ? `Stopped (${elapsed.toFixed(1)}s)`
+        : phase === "failed"
+        ? `Failed (${elapsed.toFixed(1)}s)`
+        : "Idle";
+
+    runStatusEl.textContent = phaseLabel;
+
+    if (Array.isArray(col.logs) && col.logs.length > 0) {
+      logsEl.textContent = col.logs.join("\n");
+      logsEl.scrollTop = logsEl.scrollHeight;
+    } else if (!isRunning && phase === "idle") {
+      logsEl.textContent = "No run yet.";
+    }
+
+    // Update Real-Time Working Loader
+    if (isRunning) {
+      inlineLoader.classList.remove("hidden");
+      inlineSpinner.style.display = "inline-block";
+      if (runStartMs === null) {
+        startLocalTimer(elapsed);
+      }
+      const pct = Number(col.progressPercent || (phase === "importing" ? 85 : 15));
+      inlineLoaderBar.style.width = `${Math.max(6, Math.min(98, pct))}%`;
+      inlineLoaderBar.style.background = "linear-gradient(90deg, var(--lime), #6ee7b7)";
+      inlineLoaderPhase.textContent =
+        phase === "importing"
+          ? "Adding collected jobs directly to Google Sheet…"
+          : `Scraping and verifying (${col.collectedJobs || 0} cumulative raw; cap ${col.targetMaxJobs || maximumInput.value || 2000} per round; ${col.verifiedJobs || 0}/${col.targetVerifiedJobs || verifiedTargetInput.value || 100} newly verified)…`;
+      const latestLog = Array.isArray(col.logs) && col.logs.length ? col.logs[col.logs.length - 1] : "";
+      inlineLoaderSub.textContent =
+        latestLog || `Active source: ${col.currentSource || "Indeed, LinkedIn, Glassdoor, Google, Totaljobs"}`;
+    } else if (phase === "complete" || phase === "failed" || phase === "stopped") {
+      inlineLoader.classList.remove("hidden");
+      inlineSpinner.style.display = "none";
+      stopLocalTimer(elapsed);
+      inlineLoaderBar.style.width = "100%";
+      inlineLoaderBar.style.background =
+        phase === "complete" ? "#22c55e" : phase === "stopped" ? "#f59e0b" : "#ef4444";
+      inlineLoaderPhase.textContent =
+        phase === "complete"
+          ? `Completed in ${elapsed.toFixed(1)}s! Jobs synced to Google Sheet.`
+          : phase === "stopped"
+          ? `Stopped after ${elapsed.toFixed(1)}s.`
+          : `Collection failed after ${elapsed.toFixed(1)}s.`;
+      const latestLog = Array.isArray(col.logs) && col.logs.length ? col.logs[col.logs.length - 1] : "";
+      if (latestLog) {
+        inlineLoaderSub.textContent = latestLog;
+      }
+    }
+  }
+
+  function renderScheduleState(sched) {
+    if (!sched) return;
+    if (sched.hours) {
+      scheduleSelect.value = String(sched.hours);
+      if (sched.nextRun) {
+        const nextDate = new Date(sched.nextRun * 1000);
+        setFeedback(nextRunEl, `Scheduled every ${sched.hours}h · Next run: ${nextDate.toLocaleTimeString()}`);
+      }
+    } else {
+      scheduleSelect.value = "";
+      nextRunEl.textContent = "Automatic schedule is currently off.";
+      nextRunEl.className = "";
+    }
+  }
+
+  let wasRunning = false;
+
+  async function refreshStatus() {
+    try {
+      const { response, data } = await apiRequest("/api/admin/status");
+      if (response.status === 401) {
+        showAuthenticatedView(false);
+        return false;
+      }
+      if (!response.ok) {
+        return false;
+      }
+      showAuthenticatedView(true);
+      if (data.collection) {
+        const nowRunning = Boolean(data.collection.running);
+        renderCollectionState(data.collection);
+        if (wasRunning && !nowRunning) {
+          refreshStats();
+        }
+        wasRunning = nowRunning;
+      }
+      if (data.schedule) {
+        renderScheduleState(data.schedule);
+      }
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  async function refreshStats() {
+    try {
+      const { response, data } = await apiRequest("/api/admin/stats");
+      if (!response.ok) {
+        statsEl.textContent = data.error || "Unable to load statistics.";
+        return;
+      }
+      const s = data.stats || data;
+      const rows = [
+        ["Stored jobs in Google Sheet", s.storedJobs ?? 0],
+        ["Recent jobs", s.recentJobs ?? 0],
+        ["Employers matched to licensed sponsor register", s.licensedSponsorJobs ?? 0],
+        ["Adverts with explicit sponsorship offers", s.advertEvidenceJobs ?? 0],
+        ["Verified sponsor jobs (both checks passed)", s.verifiedJobs ?? 0],
+        ["Licensed companies in sponsor register", s.licensedSponsors ?? 0],
+      ];
+      statsEl.innerHTML =
+        `<table class="stats-table"><thead><tr><th>Dashboard measure</th><th>Count</th></tr></thead><tbody>` +
+        rows.map(([label, value]) => `<tr><td>${label}</td><td>${Number(value) || 0}</td></tr>`).join("") +
+        `</tbody></table>`;
+
+      if (data.maintenanceWarning) {
+        setFeedback(maintenanceMessage, data.maintenanceWarning, false);
+      } else {
+        setFeedback(maintenanceMessage, "");
+      }
+    } catch (_) {
+      statsEl.textContent = "Unable to reach backend statistics endpoint.";
+    }
+  }
+
+  function startPolling() {
+    if (statusInterval) return;
+    refreshStats();
+    statusInterval = setInterval(async () => {
+      await refreshStatus();
+    }, 1200);
+  }
+
+  function stopPolling() {
+    if (statusInterval) {
+      clearInterval(statusInterval);
+      statusInterval = null;
+    }
+  }
+
+  // 1. Login Form Submit Handler
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    setFeedback(loginMessage, "");
+    loginButton.disabled = true;
+    loginButton.textContent = "Signing in…";
+
+    try {
+      const { response, data } = await apiRequest("/api/admin/login", {
+        method: "POST",
+        body: JSON.stringify({
+          username: usernameInput.value.trim(),
+          password: passwordInput.value,
+        }),
+      });
+
+      if (!response.ok || !data.authenticated) {
+        setFeedback(loginMessage, data.error || "Invalid admin credentials.", true);
+        return;
+      }
+
+      passwordInput.value = "";
+      setFeedback(loginMessage, "");
+      showAuthenticatedView(true);
+      await refreshStatus();
+      await refreshStats();
+    } catch (err) {
+      setFeedback(
+        loginMessage,
+        `Cannot connect to local backend (${API_BASE || window.location.origin}). Make sure python app.py is running.`,
+        true
+      );
+    } finally {
+      loginButton.disabled = false;
+      loginButton.textContent = "Sign in";
+    }
+  });
+
+  // 2. Logout Button Handler
+  logoutBtn.addEventListener("click", async () => {
+    try {
+      await apiRequest("/api/admin/logout", { method: "POST" });
+    } catch (_) {}
+    csrfToken = "";
+    sessionStorage.removeItem("admin_csrf_token");
+    showAuthenticatedView(false);
+  });
+
+  // 3. Manual Job Collection ("Job Add") Handler
+  collectBtn.addEventListener("click", async () => {
+    const maxJobs = Math.max(1, Math.min(2000, parseInt(maximumInput.value || "2000", 10) || 2000));
+    maximumInput.value = String(maxJobs);
+    const verifiedTarget = Math.max(1, Math.min(2000, parseInt(verifiedTargetInput.value || "100", 10) || 100));
+    verifiedTargetInput.value = String(verifiedTarget);
+    const days = parseInt(dateRangeSelect.value || "28", 10) || 28;
+    const category = categorySelect.value || "all";
+
+    collectBtn.disabled = true;
+    collectBtn.textContent = "Starting…";
+    inlineLoader.classList.remove("hidden");
+    inlineSpinner.style.display = "inline-block";
+    inlineLoaderBar.style.width = "6%";
+    inlineLoaderBar.style.background = "linear-gradient(90deg, var(--lime), #6ee7b7)";
+    inlineLoaderPhase.textContent = `Starting collection: target ${verifiedTarget} newly verified jobs, raw-job cap ${maxJobs} per search round…`;
+    inlineLoaderSub.textContent = "Scraping Indeed, LinkedIn, Glassdoor, Google Jobs & Totaljobs in parallel…";
+    startLocalTimer(0);
+
+    try {
+      const { response, data } = await apiRequest("/api/admin/collect", {
+        method: "POST",
+        body: JSON.stringify({ maxJobs, verifiedTarget, days, category }),
+      });
+
+      if (!response.ok) {
+        stopLocalTimer(0);
+        inlineSpinner.style.display = "none";
+        inlineLoaderPhase.textContent = data.error || "Could not start collection.";
+        inlineLoaderBar.style.background = "#ef4444";
+        collectBtn.disabled = false;
+        collectBtn.textContent = "Job Add";
+        return;
+      }
+
+      wasRunning = true;
+      await refreshStatus();
+    } catch (err) {
+      stopLocalTimer(0);
+      inlineSpinner.style.display = "none";
+      inlineLoaderPhase.textContent = "Network error starting job collection.";
+      inlineLoaderBar.style.background = "#ef4444";
+      collectBtn.disabled = false;
+      collectBtn.textContent = "Job Add";
+    }
+  });
+
+  // Stop Collection Handler
+  stopCollectBtn.addEventListener("click", async () => {
+    stopCollectBtn.disabled = true;
+    stopCollectBtn.textContent = "Stopping…";
+    try {
+      const { response, data } = await apiRequest("/api/admin/stop", {
+        method: "POST",
+      });
+      if (!response.ok) {
+        alert(data.error || "Could not stop collection.");
+      }
+      await refreshStatus();
+    } catch (_) {
+      alert("Network error stopping collection.");
+    } finally {
+      stopCollectBtn.disabled = false;
+      stopCollectBtn.textContent = "Stop";
+    }
+  });
+
+  // 4. Save Automatic Schedule Handler
+  saveScheduleBtn.addEventListener("click", async () => {
+    saveScheduleBtn.disabled = true;
+    try {
+      const hoursVal = scheduleSelect.value ? parseInt(scheduleSelect.value, 10) : null;
+      const { response, data } = await apiRequest("/api/admin/schedule", {
+        method: "POST",
+        body: JSON.stringify({ hours: hoursVal }),
+      });
+      if (!response.ok) {
+        setFeedback(nextRunEl, data.error || "Could not save schedule.", true);
+        return;
+      }
+      renderScheduleState(data);
+    } catch (_) {
+      setFeedback(nextRunEl, "Failed to update schedule.", true);
+    } finally {
+      saveScheduleBtn.disabled = false;
+    }
+  });
+
+  // 5. Refresh Licensed Sponsor Register Handler
+  refreshSponsorsBtn.addEventListener("click", async () => {
+    refreshSponsorsBtn.disabled = true;
+    refreshSponsorsBtn.textContent = "Refreshing Register…";
+    setFeedback(registerRefreshEl, "Synchronizing official UK sponsor register with Google Sheets…");
+    try {
+      const { response, data } = await apiRequest("/api/admin/refresh-sponsors", {
+        method: "POST",
+      });
+      if (!response.ok) {
+        setFeedback(registerRefreshEl, data.error || "Sponsor register refresh failed.", true);
+        return;
+      }
+      const count = (data.stats && data.stats.licensedSponsors) || data.rowCount || data.count || "updated";
+      setFeedback(registerRefreshEl, `Sponsor register synchronized successfully (${count} sponsors).`, false);
+      await refreshStats();
+    } catch (_) {
+      setFeedback(registerRefreshEl, "Network error while refreshing sponsor register.", true);
+    } finally {
+      refreshSponsorsBtn.disabled = false;
+      refreshSponsorsBtn.textContent = "Refresh Licensed Sponsor Register";
+    }
+  });
+
+  // Delete Old Jobs Handler
+  deleteOldBtn.addEventListener("click", async () => {
+    const days = Math.max(1, parseInt(oldDaysInput.value || "30", 10) || 30);
+    oldDaysInput.value = String(days);
+    if (!window.confirm(`Are you sure you want to delete all jobs older than ${days} days?`)) {
+      return;
+    }
+    setDeleteLoading(true, `Scanning and deleting jobs older than ${days} days from Google Sheet…`);
+    try {
+      const { response, data } = await apiRequest("/api/admin/delete", {
+        method: "POST",
+        body: JSON.stringify({ mode: "old", days: days }),
+      });
+      setDeleteLoading(false);
+      if (!response.ok) {
+        setFeedback(deleteMessageEl, data.error || "Could not delete old jobs.", true);
+        return;
+      }
+      const count = data.deletedCount ?? data.deleted ?? 0;
+      setFeedback(
+        deleteMessageEl,
+        `Successfully deleted ${count} old job(s) older than ${days} days.`,
+        false
+      );
+      await refreshStats();
+    } catch (_) {
+      setDeleteLoading(false);
+      setFeedback(deleteMessageEl, "Network error deleting old jobs.", true);
+    }
+  });
+
+  // 6. Delete One Job Handler
+  deleteOneBtn.addEventListener("click", async () => {
+    const jobId = deleteIdInput.value.trim();
+    if (!jobId) {
+      setFeedback(deleteMessageEl, "Enter a Job ID to delete.", true);
+      return;
+    }
+    setDeleteLoading(true, `Deleting job ${jobId} from Google Sheet…`);
+    try {
+      const { response, data } = await apiRequest("/api/admin/delete", {
+        method: "POST",
+        body: JSON.stringify({ mode: "one", id: jobId }),
+      });
+      setDeleteLoading(false);
+      if (!response.ok) {
+        setFeedback(deleteMessageEl, data.error || "Could not delete job.", true);
+        return;
+      }
+      deleteIdInput.value = "";
+      setFeedback(deleteMessageEl, `Deleted job ${jobId} from Google Sheet.`, false);
+      await refreshStats();
+    } catch (_) {
+      setDeleteLoading(false);
+      setFeedback(deleteMessageEl, "Network error deleting job.", true);
+    }
+  });
+
+  // 7. Delete All Jobs Handler
+  deleteAllBtn.addEventListener("click", async () => {
+    if (!window.confirm("Are you sure you want to delete ALL jobs from the Google Sheet?")) {
+      return;
+    }
+    setDeleteLoading(true, "Deleting all jobs from Google Sheet… Please wait.");
+    try {
+      const { response, data } = await apiRequest("/api/admin/delete", {
+        method: "POST",
+        body: JSON.stringify({ mode: "all", confirm: true }),
+      });
+      setDeleteLoading(false);
+      if (!response.ok) {
+        setFeedback(deleteMessageEl, data.error || "Could not delete all jobs.", true);
+        return;
+      }
+      setFeedback(deleteMessageEl, "All jobs deleted from Google Sheet.", false);
+      await refreshStats();
+    } catch (_) {
+      setDeleteLoading(false);
+      setFeedback(deleteMessageEl, "Network error deleting all jobs.", true);
+    }
+  });
+
+  // Check session on initial load
+  refreshStatus();
+})();
+</script>
 </body>
 </html>
